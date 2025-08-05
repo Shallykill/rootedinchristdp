@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ADSF DP Generator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 20px;
+            background: #121212;
+            color: white;
+        }
+        #frame {
+            display: none; /* Hidden until image loaded */
+        }
+        canvas {
+            margin-top: 20px;
+            border-radius: 10px;
+            border: 1px solid #ffffff; /* optional border for visibility */
+        }
+        input {
+            margin-top: 10px;
+        }
+        button {
+            margin-top: 15px;
+            padding: 10px 20px;
+            font-size: 16px;
+            background: #6200ea;
+            border: none;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #3700b3; /* optional hover effect */
+        }
+    </style>
+</head>
+<body>
+    <h2>ADSF 2025 DP Generator</h2>
+    <input type="file" id="upload" accept="image/*">
+    <br>
+    <canvas id="canvas" width="768" height="768"></canvas>
+    <br>
+    <button onclick="downloadDP()">Download My DP</button>
+    <!-- Hidden frame -->
+    <img id="frame" src="adsf-frame.png" crossorigin="anonymous">
+    
+    <script>
+        const upload = document.getElementById('upload');
+        const canvas = document.getElementById('canvas');
+        const ctx = canvas.getContext('2d');
+        const frame = document.getElementById('frame');
+
+        upload.addEventListener('change', function (e) {
+            const reader = new FileReader();
+            reader.onload = function (event) {
+                const img = new Image();
+                img.onload = function () {
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                    frame.onload = function () {
+                        ctx.drawImage(frame, 0, 0, canvas.width, canvas.height);
+                    };
+                    if (frame.complete) {
+                        ctx.drawImage(frame, 0, 0, canvas.width, canvas.height);
+                    }
+                };
+                img.src = event.target.result;
+            };
+            reader.readAsDataURL(e.target.files[0]);
+        });
+
+        function downloadDP() {
+            const link = document.createElement('a');
+            link.download = 'my_adsf_dp.png';
+            link.href = canvas.toDataURL();
+            link.click();
+        }
+    </script>
+</body>
+</html>
